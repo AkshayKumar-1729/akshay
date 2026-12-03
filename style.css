@@ -1,0 +1,85 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f6f9;
+  color: #1e293b;
+  line-height: 1.5;
+  padding-bottom: 48px;
+}
+
+.app-header {
+  background: #1e40af;
+  color: #ffffff;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.container {
+  max-width: 480px;
+  margin: 16px auto;
+  padding: 0 12px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #0f172a;
+}
+
+.subject-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subject-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.subject-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.subject-hours {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+#version {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 24px;
+}

@@ -1,34 +1,40 @@
-# TESTER.md: the tester page
+# TESTER.md: test Part 1
 
-You are the tester. You test each new part of the app on your phone. Keep this page open in the GitHub app.
+## 1. Wait for Part 1
 
-The agent rewrites this page after every push. Pull down to refresh it.
+1. Open the live site: https://akshaykumar-1729.github.io/akshay/?part=1
+2. Look at the bottom of the page. Wait until it says **Part 1**.
+3. It takes about 1 minute after the push. Pull down to refresh the page.
 
-## Your job
+## 2. Start clean
 
-1. Wait for the new part to go live. The bottom of the app says which part is live, like "Part 2".
-2. Do each check on this page. A check has three parts: Start, Do, See.
-3. Try to break the app.
-4. Report every bug as a GitHub issue.
-5. Write down where the agent went wrong. This is your team's failure story for the demo.
+Before each check, open this link. It clears old data: https://akshaykumar-1729.github.io/akshay/?reset=1&part=1
 
-## How to report a bug
+## 3. Do these checks
 
-1. Open your team's repo in the GitHub app.
-2. Tap **Issues**. Then tap **+** (new issue).
-3. Title: `Bug:` and a few words. Example: `Bug: total shows 0`
-4. In the text, write exactly three lines:
+**Part 1 check: Main view with sample data**
+1. Start: Open the clean link above.
+2. Do: Look at the page.
+3. See: Maths (8 / 10 hours), Physics (78 / 100 hours), and Chemistry (36 / 45 hours).
 
-```
-I did: tapped Add with an empty name
-I saw: a blank row in the list
-I expected: a message "Type a name"
-```
+Did you see exactly that? Yes means pass. No means bug.
 
-5. Tap **Create** (or **Submit**).
+## 4. Try to break it
 
-The agent reads open bug reports before it starts the next part.
+Rotate your phone sideways and back. Does everything still fit neatly?
 
-## Right now
+## 5. Be the person
 
-No part is live yet. The agent will update this page after the first part.
+Use the app like a first-year college student for 2 minutes. Does anything feel wrong?
+
+## 6. Report a bug
+
+1. Open this repo in the GitHub app. Tap **Issues**, then **+**.
+2. Title: `Bug:` and a few words.
+3. Text, three lines:
+   I did: ...
+   I saw: ...
+   I expected: ...
+4. Tap **Create**.
+
+Also write down where the agent went wrong. That is your demo story.
