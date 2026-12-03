@@ -38,7 +38,11 @@ function calcPercent(attended, total) {
 
 function renderSubjects(subjects) {
   const list = document.getElementById('subject-list');
+  const select = document.getElementById('forecast-subject');
+  const previousSelected = select.value;
+
   list.innerHTML = '';
+  select.innerHTML = '';
 
   subjects.forEach((subj) => {
     const li = document.createElement('li');
@@ -65,7 +69,16 @@ function renderSubjects(subjects) {
     li.appendChild(info);
     li.appendChild(pctSpan);
     list.appendChild(li);
+
+    const option = document.createElement('option');
+    option.value = subj.id;
+    option.textContent = subj.name;
+    select.appendChild(option);
   });
+
+  if (previousSelected && subjects.some((s) => s.id === previousSelected)) {
+    select.value = previousSelected;
+  }
 }
 
 handleResetHook();
@@ -110,4 +123,32 @@ form.addEventListener('submit', (e) => {
   saveSubjects(subjects);
   renderSubjects(subjects);
   form.reset();
+});
+
+const forecastForm = document.getElementById('forecast-form');
+const forecastSubject = document.getElementById('forecast-subject');
+const forecastHours = document.getElementById('forecast-hours');
+const forecastResult = document.getElementById('forecast-result');
+
+forecastForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const subj = subjects.find((s) => s.id === forecastSubject.value);
+  if (!subj) return;
+
+  const leaveHours = Number(forecastHours.value) || 0;
+  const newTotal = subj.total + leaveHours;
+  const newPct = calcPercent(subj.attended, newTotal);
+
+  forecastResult.className = 'forecast-result show';
+
+  if (newPct < 75) {
+    forecastResult.classList.add('danger');
+    forecastResult.textContent = `${subj.name} will drop to ${newPct}%. Warning: below 75%! You cannot attend the exam.`;
+  } else if (newPct <= 80) {
+    forecastResult.classList.add('warning');
+    forecastResult.textContent = `${subj.name} will drop to ${newPct}%. Warning: close to 80%.`;
+  } else {
+    forecastResult.classList.add('safe');
+    forecastResult.textContent = `${subj.name} will be ${newPct}%. Safe to take leave.`;
+  }
 });

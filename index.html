@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>attendance_buffy</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="app-header">
@@ -13,6 +13,29 @@
   </header>
 
   <main class="container">
+    <section class="card" aria-label="What-if leave checker">
+      <h2>"What-If" Leave Forecast</h2>
+      <form id="forecast-form" class="subject-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="forecast-subject">Subject</label>
+            <select id="forecast-subject"></select>
+          </div>
+          <div class="field">
+            <label for="forecast-hours">Tomorrow's hours</label>
+            <input id="forecast-hours" type="number" min="1" value="3">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Forecast Leave</button>
+      </form>
+      <div id="forecast-result" class="forecast-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-label="Subjects list">
+      <h2>My Subjects</h2>
+      <ul id="subject-list" class="subject-list"></ul>
+    </section>
+
     <section class="card" aria-label="Add or update subject">
       <h2>Add or Update Subject</h2>
       <form id="subject-form" class="subject-form">
@@ -34,15 +57,10 @@
         <button type="submit" class="btn-primary">Save Subject</button>
       </form>
     </section>
-
-    <section class="card" aria-label="Subjects list">
-      <h2>My Subjects</h2>
-      <ul id="subject-list" class="subject-list"></ul>
-    </section>
   </main>
 
-  <footer id="version">Part 2</footer>
+  <footer id="version">Part 3</footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
