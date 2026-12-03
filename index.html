@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>attendance_buffy</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="app-header">
@@ -13,14 +13,36 @@
   </header>
 
   <main class="container">
+    <section class="card" aria-label="Add or update subject">
+      <h2>Add or Update Subject</h2>
+      <form id="subject-form" class="subject-form">
+        <div class="field">
+          <label for="subject-name">Subject name</label>
+          <input id="subject-name" type="text" placeholder="e.g. Maths">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="attended-hours">Attended hours</label>
+            <input id="attended-hours" type="number" min="0" placeholder="8">
+          </div>
+          <div class="field">
+            <label for="total-hours">Total hours</label>
+            <input id="total-hours" type="number" min="0" placeholder="10">
+          </div>
+        </div>
+        <p id="form-message" class="form-message" role="alert"></p>
+        <button type="submit" class="btn-primary">Save Subject</button>
+      </form>
+    </section>
+
     <section class="card" aria-label="Subjects list">
       <h2>My Subjects</h2>
       <ul id="subject-list" class="subject-list"></ul>
     </section>
   </main>
 
-  <footer id="version">Part 1</footer>
+  <footer id="version">Part 2</footer>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

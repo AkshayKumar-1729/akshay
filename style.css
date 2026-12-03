@@ -50,6 +50,59 @@ body {
   color: #0f172a;
 }
 
+.subject-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.form-message {
+  font-size: 0.85rem;
+  color: #b91c1c;
+  min-height: 1.2em;
+}
+
+.btn-primary {
+  background: #1e40af;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
 .subject-list {
   list-style: none;
   display: flex;
@@ -67,14 +120,25 @@ body {
   background: #f8fafc;
 }
 
+.subject-info {
+  display: flex;
+  flex-direction: column;
+}
+
 .subject-name {
   font-weight: 600;
   font-size: 1rem;
 }
 
 .subject-hours {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: #475569;
+}
+
+.subject-pct {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0f172a;
 }
 
 #version {

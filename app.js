@@ -18,13 +18,22 @@ function loadSubjects() {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (!raw) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SUBJECTS));
-    return DEFAULT_SUBJECTS;
+    return [...DEFAULT_SUBJECTS];
   }
   try {
     return JSON.parse(raw);
   } catch {
-    return DEFAULT_SUBJECTS;
+    return [...DEFAULT_SUBJECTS];
   }
+}
+
+function saveSubjects(subjects) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(subjects));
+}
+
+function calcPercent(attended, total) {
+  if (total <= 0) return 0;
+  return Math.round((attended / total) * 1000) / 10;
 }
 
 function renderSubjects(subjects) {
@@ -35,6 +44,9 @@ function renderSubjects(subjects) {
     const li = document.createElement('li');
     li.className = 'subject-item';
 
+    const info = document.createElement('div');
+    info.className = 'subject-info';
+
     const nameSpan = document.createElement('span');
     nameSpan.className = 'subject-name';
     nameSpan.textContent = subj.name;
@@ -43,12 +55,59 @@ function renderSubjects(subjects) {
     hoursSpan.className = 'subject-hours';
     hoursSpan.textContent = `${subj.attended} / ${subj.total} hours`;
 
-    li.appendChild(nameSpan);
-    li.appendChild(hoursSpan);
+    info.appendChild(nameSpan);
+    info.appendChild(hoursSpan);
+
+    const pctSpan = document.createElement('span');
+    pctSpan.className = 'subject-pct';
+    pctSpan.textContent = `${calcPercent(subj.attended, subj.total)}%`;
+
+    li.appendChild(info);
+    li.appendChild(pctSpan);
     list.appendChild(li);
   });
 }
 
 handleResetHook();
-const subjects = loadSubjects();
+let subjects = loadSubjects();
 renderSubjects(subjects);
+
+const form = document.getElementById('subject-form');
+const nameInput = document.getElementById('subject-name');
+const attendedInput = document.getElementById('attended-hours');
+const totalInput = document.getElementById('total-hours');
+const formMessage = document.getElementById('form-message');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  formMessage.textContent = '';
+
+  const name = nameInput.value.trim();
+  const attended = Number(attendedInput.value);
+  const total = Number(totalInput.value);
+
+  if (!name) {
+    formMessage.textContent = 'Subject name cannot be empty.';
+    return;
+  }
+
+  const existing = subjects.find(
+    (s) => s.name.toLowerCase() === name.toLowerCase()
+  );
+
+  if (existing) {
+    existing.attended = attended;
+    existing.total = total;
+  } else {
+    subjects.push({
+      id: name.toLowerCase().replace(/\s+/g, '-'),
+      name,
+      attended,
+      total
+    });
+  }
+
+  saveSubjects(subjects);
+  renderSubjects(subjects);
+  form.reset();
+});
