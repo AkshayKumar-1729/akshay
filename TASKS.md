@@ -1,13 +1,15 @@
 # TASKS.md: our plan
 
-This file travels between the two laptops through GitHub. The agent keeps it up to date.
-
 ## Handoff note
 
 - Done: nothing yet
-- Next: nothing yet
+- Next: Part 1
 - Known problem: none yet
 
 ## Parts
 
-The agent fills this in at step 3 (`/3-plan`). Each part lists the checks it should pass.
+- [ ] **Part 1: Main view with sample data.** The app opens and shows Maths, Physics, and Chemistry with their attended and total hours. Nice, neat look. Checks: none yet.
+- [ ] **Part 2: Auto-calculate current attendance % per subject.** Add or update a subject's attended and total hours. The app calculates and saves the attendance percentage. Checks: 1.
+- [ ] **Part 3: "What-if" leave checker for upcoming class hours.** Enter tomorrow's class hours for a subject and tap forecast leave. The app shows the new percentage and warns if it drops below 75%. Checks: 2.
+- [ ] **Part 4: Color-coded danger zone subjects in a timetable view.** Show tomorrow's subjects in a timetable view with color-coded warnings when close to 80% or below 75%. Checks: 1, 3.
+- [ ] **Part 5: Edge cases.** Empty name or hours flagged, zero total hours warns and suggests 45 hours default, numbers-only inputs, and maximum 10 subjects per semester. Checks: 4.
