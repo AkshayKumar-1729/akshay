@@ -45,8 +45,20 @@ function renderSubjects(subjects) {
   select.innerHTML = '';
 
   subjects.forEach((subj) => {
+    const pct = calcPercent(subj.attended, subj.total);
     const li = document.createElement('li');
     li.className = 'subject-item';
+
+    let statusText = 'Safe';
+    if (pct < 75) {
+      li.classList.add('status-danger');
+      statusText = 'Danger: below 75%';
+    } else if (pct < 80) {
+      li.classList.add('status-warning');
+      statusText = 'Warning: close to 80%';
+    } else {
+      li.classList.add('status-safe');
+    }
 
     const info = document.createElement('div');
     info.className = 'subject-info';
@@ -59,12 +71,17 @@ function renderSubjects(subjects) {
     hoursSpan.className = 'subject-hours';
     hoursSpan.textContent = `${subj.attended} / ${subj.total} hours`;
 
+    const statusSpan = document.createElement('span');
+    statusSpan.className = 'subject-status';
+    statusSpan.textContent = statusText;
+
     info.appendChild(nameSpan);
     info.appendChild(hoursSpan);
+    info.appendChild(statusSpan);
 
     const pctSpan = document.createElement('span');
     pctSpan.className = 'subject-pct';
-    pctSpan.textContent = `${calcPercent(subj.attended, subj.total)}%`;
+    pctSpan.textContent = `${pct}%`;
 
     li.appendChild(info);
     li.appendChild(pctSpan);
