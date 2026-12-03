@@ -113,17 +113,40 @@ form.addEventListener('submit', (e) => {
   formMessage.textContent = '';
 
   const name = nameInput.value.trim();
-  const attended = Number(attendedInput.value);
-  const total = Number(totalInput.value);
+  const attendedRaw = attendedInput.value.trim();
+  const totalRaw = totalInput.value.trim();
 
   if (!name) {
     formMessage.textContent = 'Subject name cannot be empty.';
     return;
   }
 
+  if (attendedRaw === '' || totalRaw === '') {
+    formMessage.textContent = 'Attended and total hours cannot be empty.';
+    return;
+  }
+
+  const attended = Number(attendedRaw);
+  const total = Number(totalRaw);
+
+  if (!Number.isFinite(attended) || !Number.isFinite(total) || attended < 0 || total < 0) {
+    formMessage.textContent = 'Please enter valid numbers for hours.';
+    return;
+  }
+
+  if (total === 0) {
+    formMessage.textContent = 'Total hours cannot be 0. Suggested default: 45 hours per subject.';
+    return;
+  }
+
   const existing = subjects.find(
     (s) => s.name.toLowerCase() === name.toLowerCase()
   );
+
+  if (!existing && subjects.length >= 10) {
+    formMessage.textContent = 'Maximum 10 subjects per semester.';
+    return;
+  }
 
   if (existing) {
     existing.attended = attended;
